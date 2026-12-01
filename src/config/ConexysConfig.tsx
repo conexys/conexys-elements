@@ -19,13 +19,24 @@ export interface ConexysConfig {
   apiUrl?: string;
 }
 
+/**
+ * Apps that do not mount ConexysConfigProvider (the plugin frontends and the
+ * public home) still consume shared elements that call `useConexysConfig()`.
+ * Fall back to the runtime flag injected by the backend (NODE_ENV=development)
+ * so those logs behave like the admin's.
+ */
+const runtimeLogsEnabled =
+  typeof window !== 'undefined' &&
+  (window as unknown as { __CONEXYS_RUNTIME__?: { logs?: boolean } })
+    .__CONEXYS_RUNTIME__?.logs === true;
+
 const defaultConfig: ConexysConfig = {
-  enableLogs: false,
-  enableLogsError: false,
-  enableLogsWarning: false,
-  enableLogsInfo: false,
-  enableLogsData: false,
-  enableLogsDebug: false,
+  enableLogs: runtimeLogsEnabled,
+  enableLogsError: runtimeLogsEnabled,
+  enableLogsWarning: runtimeLogsEnabled,
+  enableLogsInfo: runtimeLogsEnabled,
+  enableLogsData: runtimeLogsEnabled,
+  enableLogsDebug: runtimeLogsEnabled,
   developmentMode: false,
 };
 

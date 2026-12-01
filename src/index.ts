@@ -117,7 +117,11 @@ export { getOrSetFingerprint } from './shared/baseFingerprintService';
 export { Url } from './constants/global';
 export { authStorage } from './utilities/authStorage';
 export { checkAuth } from './utilities/checkAuth';
-export { logConsole } from './utilities/logConsole';
+export {
+  logConsole,
+  shouldEnableLogs,
+  isRuntimeLoggingEnabled,
+} from './utilities/logConsole';
 export { sanitizeHtml } from './utilities/sanitizeHtml';
 export { extractApiMessage } from './utilities/apiErrorMessage';
 export { sanitizeI18nResources } from './utilities/sanitizeI18nResources';

@@ -7,6 +7,37 @@
 
 import { useConexysConfig } from '../config/ConexysConfig';
 
+declare global {
+  interface Window {
+    /**
+     * Injected by the backend into every served HTML entry point.
+     * `logs` is true when the backend runs with NODE_ENV=development.
+     */
+    __CONEXYS_RUNTIME__?: { logs?: boolean };
+  }
+}
+
+/**
+ * Reads the runtime switch injected by the backend. This lets a production
+ * frontend build (VITE_SHOW_CONSOLE=false) show logs when the backend that
+ * serves it is running in development.
+ */
+export const isRuntimeLoggingEnabled = (): boolean => {
+  if (typeof window === 'undefined') return false;
+  return window.__CONEXYS_RUNTIME__?.logs === true;
+};
+
+/**
+ * Logs are enabled when the build-time Vite flag OR the backend runtime flag
+ * is on.
+ */
+export const shouldEnableLogs = (
+  buildTimeFlag: string | boolean | undefined,
+): boolean =>
+  buildTimeFlag === true ||
+  buildTimeFlag === 'true' ||
+  isRuntimeLoggingEnabled();
+
 /**
  * @fileoverview
  * Utility function for conditional console logging based on environment variables
