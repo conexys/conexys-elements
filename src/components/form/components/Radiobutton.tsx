@@ -40,9 +40,12 @@ const Radiobutton: React.FC<RadiobuttonProps> = ({ block }) => {
     (event: React.ChangeEvent<HTMLInputElement>): void => {
       const value = event.target.value;
       setSelected(value);
-      // Keep the form state in sync. Without this the next render (any other
-      // field) resets the radio to the value fetched from the server.
-      block.onChange?.(event);
+      // Keep the form state in sync. The visible RadioGroup uses an internal
+      // name (mail_setting_0011_none), so forward the field name explicitly;
+      // otherwise the form would never update `mail_setting`.
+      block.onChange?.({
+        target: { name: block.name, id: block.id, value },
+      } as unknown as React.ChangeEvent<HTMLInputElement>);
       // Hide or show components according to selected value
       if (block.referred) {
         Object.keys(block.items).forEach((key) => {
