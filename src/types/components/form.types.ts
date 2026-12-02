@@ -278,6 +278,9 @@ interface RadiobuttonBlock {
   value?: string;
   referred?: boolean;
   items: RadioItem[];
+  onChange?: (
+    event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
+  ) => void;
 }
 
 export interface RadiobuttonProps {

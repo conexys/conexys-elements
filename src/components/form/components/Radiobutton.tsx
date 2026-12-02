@@ -12,7 +12,6 @@ import Radio from '@mui/material/Radio';
 import RadioGroup from '@mui/material/RadioGroup';
 import InputLabel from '@mui/material/InputLabel';
 import FormControlLabel from '@mui/material/FormControlLabel';
-import TextField from '@mui/material/TextField';
 import type {
   RadioItem,
   RadiobuttonProps,
@@ -22,15 +21,16 @@ const Radiobutton: React.FC<RadiobuttonProps> = ({ block }) => {
   const [selected, setSelected] = useState<string>(block.items[0].item); // Set the first value as default
 
   useEffect(() => {
-    setSelected(block.value || '');
-    // Hide or show components according to initial value
+    const current = block.value || block.items[0]?.item || '';
+    setSelected(current);
+    // Hide or show components according to the current value
     if (block.referred) {
       Object.keys(block.items).forEach((key) => {
         const itemId = block.items[parseInt(key)].item;
         const elements = document.querySelectorAll(`.${itemId}`);
         elements.forEach((element) => {
           (element as HTMLElement).style.display =
-            block.value === itemId ? 'none' : 'block';
+            current === itemId ? 'none' : 'block';
         });
       });
     }
@@ -38,7 +38,11 @@ const Radiobutton: React.FC<RadiobuttonProps> = ({ block }) => {
 
   const handleChange = useCallback(
     (event: React.ChangeEvent<HTMLInputElement>): void => {
-      setSelected(event.target.value);
+      const value = event.target.value;
+      setSelected(value);
+      // Keep the form state in sync. Without this the next render (any other
+      // field) resets the radio to the value fetched from the server.
+      block.onChange?.(event);
       // Hide or show components according to selected value
       if (block.referred) {
         Object.keys(block.items).forEach((key) => {
@@ -46,27 +50,27 @@ const Radiobutton: React.FC<RadiobuttonProps> = ({ block }) => {
           const elements = document.querySelectorAll(`.${itemId}`);
           elements.forEach((element) => {
             (element as HTMLElement).style.display =
-              event.target.value === itemId ? 'none' : 'block';
+              value === itemId ? 'none' : 'block';
           });
         });
       }
     },
-    [block.items, block.referred],
+    [block.items, block.referred, block.onChange],
   );
 
   return (
     <>
       <br />
       <div
-        className={`custom-checkbox custom-control custom-control-inline ${block.ref}`}
+        className={`custom-checkbox custom-control custom-control-inline ${block.ref ?? ''}`}
       >
         <InputLabel id={`${block.id}-label`}>{block.label}</InputLabel>
-        <TextField
-          style={{ display: 'none' }}
+        <input
           type="hidden"
           id={block.id}
           name={block.name}
           value={selected || ''}
+          readOnly
         />
         <RadioGroup
           name={`${block.name}_0011_none`}
