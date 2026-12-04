@@ -252,7 +252,7 @@ export const authStorage = {
    *   stored and it is NOT the cookie marker.
    */
   hasActiveSession(
-    _configLogs: ReturnType<typeof useConexysConfig>,
+    _configLogs?: ReturnType<typeof useConexysConfig>,
   ): boolean {
     // VIII-C4: session is active only if the readable `cx_session` and CSRF
     // cookies are present (the HttpOnly JWT is validated server-side).

@@ -126,6 +126,35 @@ export { sanitizeHtml } from './utilities/sanitizeHtml';
 export { extractApiMessage } from './utilities/apiErrorMessage';
 export { sanitizeI18nResources } from './utilities/sanitizeI18nResources';
 export { default as GenerateRandomPassword } from './utilities/GenerateRandomPassword';
+export {
+  I18N_CACHE_KEY,
+  I18N_CACHE_TIMESTAMP_KEY,
+  I18N_CACHE_SIGNATURE_KEY,
+  I18N_CACHE_TTL_MS,
+  getI18nCacheKeys,
+  buildI18nCacheSignature,
+  readI18nCache,
+  isI18nCacheUsable,
+  writeI18nCache,
+  clearI18nCache,
+  type I18nCacheEntry,
+  type I18nCacheKeys,
+  type I18nLanguageVersion,
+} from './utilities/i18nCache';
+export {
+  USER_LANGUAGE_KEY,
+  LEGACY_APP_LANGUAGE_KEY,
+  FALLBACK_LANGUAGE,
+  normalizeLanguageCode,
+  readStoredUserLanguage,
+  writeUserLanguage,
+  matchSupportedLanguage,
+  resolveInitialLanguage,
+  getBrowserLanguageCode,
+  readAccountLanguage,
+  type LanguageOption,
+  type ResolveLanguageOptions,
+} from './utilities/language';
 
 // Export configuration
 export {
