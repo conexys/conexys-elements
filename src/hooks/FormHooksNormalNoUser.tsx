@@ -118,6 +118,46 @@ const useCustomForm = (
         if (setAuth === true) {
           if (dataform.v2fa === 'true') {
             let authorized: boolean = false;
+            const twoStepConfig = {
+              withCredentials: true,
+              headers: {
+                Authorization: `Bearer ***}`,
+                'X-Session-ID': dataform.sessionid,
+                'X-Fingerprint': dataform.fingerprint || visitorId,
+                'X-Session-Type': xSessionType,
+                'Content-Type': 'application/json',
+                'X-CSRF-Token': authStorage.getCsrfToken() || '',
+              },
+            };
+
+            const askRecoveryCode = async (): Promise<void> => {
+              await MySwal.fire({
+                title: t('login.recoverycodeprompt'),
+                input: 'text',
+                inputAttributes: {
+                  autocapitalize: 'off',
+                },
+                showCancelButton: true,
+                confirmButtonText: t('general.validate'),
+                showLoaderOnConfirm: true,
+                preConfirm: async (code: string) => {
+                  try {
+                    await axios.post(
+                      Url + 'authRecovery',
+                      [dataform, visitorId, code],
+                      twoStepConfig,
+                    );
+                    authorized = true;
+                  } catch (error) {
+                    MySwal.showValidationMessage(
+                      t('login.recoverycodeinvalid'),
+                    );
+                  }
+                },
+                allowOutsideClick: () => !MySwal.isLoading(),
+              });
+            };
+
             MySwal.fire({
               title: t('login.twostepverificationcode'),
               input: 'text',
@@ -125,24 +165,17 @@ const useCustomForm = (
                 autocapitalize: 'off',
               },
               showCancelButton: true,
+              showDenyButton: true,
+              denyButtonText: t('login.userecoverycode'),
               confirmButtonText: t('general.validate'),
               showLoaderOnConfirm: true,
               preConfirm: async (login: string) => {
                 try {
-                  const postServerURL2: string = Url + 'authTwostep';
-                  const config = {
-                    withCredentials: true,
-                    headers: {
-                      Authorization: `Bearer ${dataform.auth}`,
-                      'X-Session-ID': dataform.sessionid,
-                      'X-Fingerprint': dataform.fingerprint || visitorId,
-                      'X-Session-Type': xSessionType,
-                      'Content-Type': 'application/json',
-                      'X-CSRF-Token': authStorage.getCsrfToken() || '',
-                    },
-                  };
-                  const dataload = [dataform, visitorId, login];
-                  await axios.post(postServerURL2, dataload, config);
+                  await axios.post(
+                    Url + 'authTwostep',
+                    [dataform, visitorId, login],
+                    twoStepConfig,
+                  );
                   authorized = true;
                 } catch (error) {
                   MySwal.showValidationMessage(
@@ -151,7 +184,10 @@ const useCustomForm = (
                 }
               },
               allowOutsideClick: () => !MySwal.isLoading(),
-            }).then(() => {
+            }).then(async (result) => {
+              if (result.isDenied) {
+                await askRecoveryCode();
+              }
               if (authorized === true) {
                 logConsole(configLogs, 'data', '', 'Authorised');
                 setAuthTokens(dataform as AuthTokenData);
