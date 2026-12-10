@@ -156,6 +156,22 @@ export {
   type ResolveLanguageOptions,
 } from './utilities/language';
 
+export { default as MediaPicker } from './components/media/MediaPicker';
+export type {
+  MediaPickerItem,
+  MediaPickerFolder,
+  MediaPickerTag,
+  MediaPickerUsageInput,
+} from './components/media/mediaPicker.types';
+export {
+  pickerListMedia,
+  pickerListFolders,
+  pickerListTags,
+  pickerUpload,
+  pickerRegisterUsage,
+  pickerRemoveRecordUsages,
+} from './components/media/mediaPickerApi';
+
 // Export configuration
 export {
   ConexysConfigProvider,

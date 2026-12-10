@@ -19,6 +19,7 @@ import Uservalidationerror from './Uservalidationerror';
 import AppDialogModal from './dialog/AppDialogModal';
 import RenderForm from './form/RenderForm';
 import LanguageSet from './login/LanguageSet';
+import MediaPicker from './media/MediaPicker';
 import {
   BackendStatusProvider,
   useBackendStatus,
@@ -42,6 +43,7 @@ export {
   AppDialogModal,
   RenderForm,
   LanguageSet,
+  MediaPicker,
   BackendStatusProvider,
   useBackendStatus,
   BackendOfflinePage,
