@@ -57,3 +57,18 @@ export interface MediaPickerUsageInput {
   record_id: string;
   field?: string | null;
 }
+
+/** Uso tal y como lo devuelve la API (B11.1). */
+export interface MediaPickerUsageRecord {
+  media_id: number;
+  plugin: string | null;
+  table_name: string | null;
+  record_id: string | null;
+  field: string | null;
+}
+
+/** Medio seleccionado en la sesión de edición, aún sin guardar. */
+export interface MediaPickerUsageExtra {
+  id: number;
+  url: string;
+}

@@ -162,6 +162,8 @@ export type {
   MediaPickerFolder,
   MediaPickerTag,
   MediaPickerUsageInput,
+  MediaPickerUsageRecord,
+  MediaPickerUsageExtra,
 } from './components/media/mediaPicker.types';
 export {
   pickerListMedia,
@@ -169,6 +171,10 @@ export {
   pickerListTags,
   pickerUpload,
   pickerRegisterUsage,
+  pickerGetMedia,
+  pickerListRecordUsages,
+  pickerRemoveUsage,
+  pickerSyncRecordUsages,
   pickerRemoveRecordUsages,
 } from './components/media/mediaPickerApi';
 

@@ -16,7 +16,9 @@ import type {
   MediaPickerListResponse,
   MediaPickerQuery,
   MediaPickerTag,
+  MediaPickerUsageExtra,
   MediaPickerUsageInput,
+  MediaPickerUsageRecord,
 } from './mediaPicker.types';
 
 type ConfigLogs = ReturnType<typeof useConexysConfig> | null | undefined;
@@ -26,7 +28,10 @@ async function buildHeaders(
   configLogs?: ConfigLogs,
 ): Promise<Record<string, string>> {
   const config = (configLogs ?? {}) as ReturnType<typeof useConexysConfig>;
-  const fingerprint = await getOrSetFingerprint(fpHash, configLogs ?? undefined);
+  const fingerprint = await getOrSetFingerprint(
+    fpHash,
+    configLogs ?? undefined,
+  );
   return {
     'Content-Type': 'application/json',
     'X-Session-ID': authStorage.getSessionId(config) || '',
@@ -102,9 +107,9 @@ export async function pickerUpload(
     withCredentials: true,
     headers,
   });
-  const result = dataOf<{ items: Array<{ ok: boolean; media?: MediaPickerItem }> }>(
-    response,
-  );
+  const result = dataOf<{
+    items: Array<{ ok: boolean; media?: MediaPickerItem }>;
+  }>(response);
   return result.items?.find((item) => item.ok && item.media)?.media ?? null;
 }
 
@@ -119,6 +124,126 @@ export async function pickerRegisterUsage(
     withCredentials: true,
     headers: await buildHeaders(fpHash, configLogs),
   });
+}
+
+/** Detalle de un medio (B11.1); se usa para conocer su URL actual. */
+export async function pickerGetMedia(
+  fpHash: string,
+  mediaId: number,
+  configLogs?: ConfigLogs,
+): Promise<MediaPickerItem> {
+  const response = await axios.get(`${Url}media/${mediaId}`, {
+    withCredentials: true,
+    headers: await buildHeaders(fpHash, configLogs),
+  });
+  return dataOf<MediaPickerItem>(response);
+}
+
+/** Usos registrados de un registro de plugin (B11.1). */
+export async function pickerListRecordUsages(
+  fpHash: string,
+  usage: MediaPickerUsageInput,
+  configLogs?: ConfigLogs,
+): Promise<MediaPickerUsageRecord[]> {
+  const response = await axios.get(Url + 'media/usages', {
+    withCredentials: true,
+    headers: await buildHeaders(fpHash, configLogs),
+    params: {
+      plugin: usage.plugin,
+      table_name: usage.table_name,
+      record_id: usage.record_id,
+    },
+  });
+  return dataOf<MediaPickerUsageRecord[]>(response);
+}
+
+/** Retira un uso concreto de un medio (B11.1). */
+export async function pickerRemoveUsage(
+  fpHash: string,
+  mediaId: number,
+  usage: MediaPickerUsageInput,
+  configLogs?: ConfigLogs,
+): Promise<void> {
+  await axios.delete(`${Url}media/${mediaId}/usages`, {
+    withCredentials: true,
+    headers: await buildHeaders(fpHash, configLogs),
+    data: usage,
+  });
+}
+
+/**
+ * Reconcilia los usos de un registro con las imágenes que siguen en el HTML
+ * (B11.1).
+ *
+ * - `extras` son los medios elegidos en esta edición (aún sin fila de uso).
+ * - Se conserva lo que sigue apareciendo en el contenido, se registra lo nuevo
+ *   y se retira solo lo que ya no está. No borra y recrea: evita perder usos
+ *   si una llamada falla.
+ */
+export async function pickerSyncRecordUsages(
+  fpHash: string,
+  usage: MediaPickerUsageInput,
+  html: string,
+  extras: MediaPickerUsageExtra[] = [],
+  configLogs?: ConfigLogs,
+): Promise<{ registered: number; removed: number }> {
+  const field = usage.field ?? null;
+  const current = (
+    await pickerListRecordUsages(fpHash, usage, configLogs)
+  ).filter((row) => (row.field ?? null) === field);
+
+  const urls = new Map<number, string>();
+  const unresolved = new Set<number>();
+  for (const row of current) {
+    if (urls.has(row.media_id)) continue;
+    try {
+      const media = await pickerGetMedia(fpHash, row.media_id, configLogs);
+      if (media?.url) urls.set(row.media_id, media.url);
+      else unresolved.add(row.media_id);
+    } catch {
+      // Un medio inaccesible o borrado no debe retirar un uso que no se puede
+      // comprobar; se deja intacto.
+      unresolved.add(row.media_id);
+    }
+  }
+  for (const extra of extras) {
+    if (extra?.id && extra.url) urls.set(extra.id, extra.url);
+  }
+
+  const origin =
+    typeof window !== 'undefined' && window.location
+      ? window.location.origin
+      : '';
+  const present = (url: string): boolean => {
+    if (!url) return false;
+    if (html.includes(url)) return true;
+    const absolute = url.startsWith('http')
+      ? url
+      : new URL(url, origin || 'http://localhost').toString();
+    return html.includes(absolute);
+  };
+
+  const desired = new Set<number>();
+  for (const [mediaId, url] of urls) {
+    if (present(url)) desired.add(mediaId);
+  }
+
+  const currentIds = new Set(current.map((row) => row.media_id));
+  const toRegister = [...desired].filter((mediaId) => !currentIds.has(mediaId));
+  const toRemove = [...currentIds].filter(
+    (mediaId) => !desired.has(mediaId) && !unresolved.has(mediaId),
+  );
+
+  await Promise.all([
+    ...toRegister.map((mediaId) =>
+      pickerRegisterUsage(fpHash, mediaId, usage, configLogs),
+    ),
+    ...toRemove.map((mediaId) =>
+      pickerRemoveUsage(fpHash, mediaId, usage, configLogs),
+    ),
+  ]);
+
+  return { registered: toRegister.length, removed: toRemove.length };
 }
 
 /** Retira todos los usos de un registro (al borrar el contenido). */
