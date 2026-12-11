@@ -20,6 +20,7 @@ import AppDialogModal from './dialog/AppDialogModal';
 import RenderForm from './form/RenderForm';
 import LanguageSet from './login/LanguageSet';
 import MediaPicker from './media/MediaPicker';
+import CommandPalette from './command/CommandPalette';
 import {
   BackendStatusProvider,
   useBackendStatus,
@@ -44,6 +45,7 @@ export {
   RenderForm,
   LanguageSet,
   MediaPicker,
+  CommandPalette,
   BackendStatusProvider,
   useBackendStatus,
   BackendOfflinePage,

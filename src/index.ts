@@ -156,6 +156,16 @@ export {
   type ResolveLanguageOptions,
 } from './utilities/language';
 
+export { default as CommandPalette } from './components/command/CommandPalette';
+export type {
+  CommandPaletteItem,
+  CommandPaletteResponse,
+  CommandPaletteProviderSummary,
+  CommandPaletteFetchParams,
+  CommandPaletteFetcher,
+  CommandPaletteActionsFetcher,
+  CommandPaletteProps,
+} from './components/command/commandPalette.types';
 export { default as MediaPicker } from './components/media/MediaPicker';
 export type {
   MediaPickerItem,
