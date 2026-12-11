@@ -178,6 +178,9 @@ export default function CommandPalette({
 
     if (timerRef.current) clearTimeout(timerRef.current);
     const term = query.trim();
+    // Cualquier cambio de consulta invalida las respuestas en vuelo, incluso
+    // cuando el término pasa a ser demasiado corto.
+    const requestId = ++requestRef.current;
 
     if (term.length < minTermLength) {
       setResults([]);
@@ -187,7 +190,6 @@ export default function CommandPalette({
     }
 
     setLoading(true);
-    const requestId = ++requestRef.current;
 
     timerRef.current = setTimeout(async () => {
       try {
