@@ -39,8 +39,7 @@ const FormLogin: React.FC<FormLoginProps> = ({ block }) => {
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const [showConfirmation, setShowConfirmation] = useState<boolean>(false);
   const handleTogglePassword = (): void => setShowPassword((v) => !v);
-  const handleToggleConfirmation = (): void =>
-    setShowConfirmation((v) => !v);
+  const handleToggleConfirmation = (): void => setShowConfirmation((v) => !v);
 
   const handleChange = (): void => {
     setIsChecked((current) => !current);

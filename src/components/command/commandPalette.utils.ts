@@ -5,8 +5,12 @@ export const MAX_RECENT_ITEMS = 8;
 
 /** Puntuación difusa 0–1: exacto > prefijo > palabra > subcadena > subsequence. */
 export function fuzzyScore(text: string, term: string): number {
-  const value = String(text ?? '').toLowerCase().trim();
-  const needle = String(term ?? '').toLowerCase().trim();
+  const value = String(text ?? '')
+    .toLowerCase()
+    .trim();
+  const needle = String(term ?? '')
+    .toLowerCase()
+    .trim();
   if (!value || !needle) return 0;
   if (value === needle) return 1;
   if (value.startsWith(needle)) return 0.9;
@@ -37,13 +41,18 @@ export function readRecentItems(key: string): CommandPaletteItem[] {
     const raw = window.localStorage.getItem(key);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed.filter(isItem).slice(0, MAX_RECENT_ITEMS) : [];
+    return Array.isArray(parsed)
+      ? parsed.filter(isItem).slice(0, MAX_RECENT_ITEMS)
+      : [];
   } catch {
     return [];
   }
 }
 
-export function writeRecentItems(key: string, items: CommandPaletteItem[]): CommandPaletteItem[] {
+export function writeRecentItems(
+  key: string,
+  items: CommandPaletteItem[],
+): CommandPaletteItem[] {
   const next = items.slice(0, MAX_RECENT_ITEMS);
   try {
     window.localStorage.setItem(key, JSON.stringify(next));

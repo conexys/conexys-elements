@@ -48,8 +48,7 @@ const InputPassword: React.FC<InputPasswordProps> = ({
   const [showConfirmation, setShowConfirmation] = useState<boolean>(false);
 
   const handleTogglePassword = (): void => setShowPassword((v) => !v);
-  const handleToggleConfirmation = (): void =>
-    setShowConfirmation((v) => !v);
+  const handleToggleConfirmation = (): void => setShowConfirmation((v) => !v);
 
   // Validation
   const {
@@ -167,7 +166,11 @@ const InputPassword: React.FC<InputPasswordProps> = ({
                                 edge="end"
                                 tabIndex={-1}
                               >
-                                {showPassword ? <VisibilityOff /> : <Visibility />}
+                                {showPassword ? (
+                                  <VisibilityOff />
+                                ) : (
+                                  <Visibility />
+                                )}
                               </IconButton>
                             </InputAdornment>
                           ),
@@ -293,7 +296,11 @@ const InputPassword: React.FC<InputPasswordProps> = ({
                                 edge="end"
                                 tabIndex={-1}
                               >
-                                {showConfirmation ? <VisibilityOff /> : <Visibility />}
+                                {showConfirmation ? (
+                                  <VisibilityOff />
+                                ) : (
+                                  <Visibility />
+                                )}
                               </IconButton>
                             </InputAdornment>
                           ),

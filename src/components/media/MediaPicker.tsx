@@ -60,7 +60,10 @@ function isImage(mime: string): boolean {
   return String(mime || '').startsWith('image/');
 }
 
-function folderPath(folder: MediaPickerFolder, byId: Map<number, MediaPickerFolder>): string {
+function folderPath(
+  folder: MediaPickerFolder,
+  byId: Map<number, MediaPickerFolder>,
+): string {
   const parts: string[] = [folder.name];
   let current = folder.parent_id;
   let guard = 0;
@@ -182,7 +185,17 @@ const MediaPicker: React.FC<MediaPickerProps> = ({
     return () => {
       cancelled = true;
     };
-  }, [open, fpHash, configLogs, debouncedQuery, type, folderId, tagId, page, refreshKey]);
+  }, [
+    open,
+    fpHash,
+    configLogs,
+    debouncedQuery,
+    type,
+    folderId,
+    tagId,
+    page,
+    refreshKey,
+  ]);
 
   const folderOptions = useMemo(() => {
     const byId = new Map(folders.map((folder) => [folder.id, folder]));

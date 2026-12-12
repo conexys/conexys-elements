@@ -68,7 +68,9 @@ const postFormServiceGetPost = async (
   formData.append('sessionID', sessionID);
   formData.append('fingerprint', fingerprint);
 
-  const xSessionType = authStorage.getSessionTypeValue(configLogs || defaultConfig);
+  const xSessionType = authStorage.getSessionTypeValue(
+    configLogs || defaultConfig,
+  );
 
   let config: any;
   if (authorization === true) {

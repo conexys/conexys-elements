@@ -69,7 +69,9 @@ export const matchSupportedLanguage = (
   value: string | null | undefined,
   languages: LanguageOption[],
 ): string | null => {
-  const wanted = String(value ?? '').trim().toLowerCase();
+  const wanted = String(value ?? '')
+    .trim()
+    .toLowerCase();
   if (!wanted) return null;
   const base = normalizeLanguageCode(wanted);
 

@@ -231,7 +231,9 @@ export const authStorage = {
     this.deleteCookie('cxauthxc');
   },
 
-  getAuthToken(_configLogs: ReturnType<typeof useConexysConfig>): string | null {
+  getAuthToken(
+    _configLogs: ReturnType<typeof useConexysConfig>,
+  ): string | null {
     // VIII-C4: always cookie mode. HttpOnly cookie is unreadable by JS, so
     // return the truthy marker to keep login gates and payload plumbing working.
     return COOKIE_AUTH_MARKER;
@@ -251,9 +253,7 @@ export const authStorage = {
    * - localstorage mode: a session is active only if a real `cxauthxc` token is
    *   stored and it is NOT the cookie marker.
    */
-  hasActiveSession(
-    _configLogs?: ReturnType<typeof useConexysConfig>,
-  ): boolean {
+  hasActiveSession(_configLogs?: ReturnType<typeof useConexysConfig>): boolean {
     // VIII-C4: session is active only if the readable `cx_session` and CSRF
     // cookies are present (the HttpOnly JWT is validated server-side).
     const sessionId = this.getCookie('cx_session');
@@ -284,7 +284,9 @@ export const authStorage = {
     localStorage.removeItem('cx_session');
   },
 
-  getSessionId(_configLogs: ReturnType<typeof useConexysConfig>): string | null {
+  getSessionId(
+    _configLogs: ReturnType<typeof useConexysConfig>,
+  ): string | null {
     return this.getCookie('cx_session');
   },
 

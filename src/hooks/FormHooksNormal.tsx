@@ -345,8 +345,7 @@ const useCustomForm = (
           if (fetchMethod === 'get') {
             // When there is no id, GET the bare getServerURL (authenticated
             // self-profile) instead of appending an empty path segment.
-            const url =
-              id !== '' ? getServerURL + id : getServerURL;
+            const url = id !== '' ? getServerURL + id : getServerURL;
             response = await axios.get(url, {
               ...config,
               withCredentials: true,

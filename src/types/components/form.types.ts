@@ -39,8 +39,8 @@ export interface FormBlock {
   /** Enables admin-scoped availability validation (A-ENUM-2b). */
   adminCheck?: boolean;
   /**
-  * Displays an eye icon to toggle password visibility for password fields.
-  * Optional (default: false).
+   * Displays an eye icon to toggle password visibility for password fields.
+   * Optional (default: false).
    */
   showPasswordToggle?: boolean;
 }
@@ -90,8 +90,8 @@ interface FormLoginBlock {
   onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void;
   autocomplete?: string;
   /**
-  * Displays an eye icon to the right of the field to toggle password visibility.
-  * Useful for the 'password' and 'passwordregister' types. Optional (default: false).
+   * Displays an eye icon to the right of the field to toggle password visibility.
+   * Useful for the 'password' and 'passwordregister' types. Optional (default: false).
    */
   showPasswordToggle?: boolean;
 }
@@ -182,8 +182,8 @@ interface InputPasswordBlock {
   validate: PasswordValidation;
   ref?: string;
   /**
-  * Displays an eye icon to the right of the field to toggle password visibility.
-  * Optional (default: false).
+   * Displays an eye icon to the right of the field to toggle password visibility.
+   * Optional (default: false).
    */
   showPasswordToggle?: boolean;
 }
@@ -226,19 +226,19 @@ interface InputTextBlock {
   ref?: string;
   style?: string;
   /**
-  * Displays an eye icon to the right of the field to toggle password visibility.
-  * Useful when `type` is 'password'. Optional (default: false).
+   * Displays an eye icon to the right of the field to toggle password visibility.
+   * Useful when `type` is 'password'. Optional (default: false).
    */
   showPasswordToggle?: boolean;
   onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void;
   /**
-  * `cx_users_id` of the record being edited (A-ENUM-2b). Present when the
-  * form is admin-scoped; allows the current-record case.
+   * `cx_users_id` of the record being edited (A-ENUM-2b). Present when the
+   * form is admin-scoped; allows the current-record case.
    */
   itemID?: string;
   /**
-  * Indicates that this input should check availability against the admin-scoped
-  * endpoints (`admincheckusername`/`admincheckmail`) instead of the public endpoints.
+   * Indicates that this input should check availability against the admin-scoped
+   * endpoints (`admincheckusername`/`admincheckmail`) instead of the public endpoints.
    */
   adminCheck?: boolean;
 }

@@ -42,7 +42,10 @@ export const useLanguageSync = (): void => {
           const dataUser: BaseUserData = JSON.parse(dataUserStr);
           const currentStoredLanguage = localStorage.getItem('userLanguage');
 
-          if (dataUser.language && dataUser.language !== currentStoredLanguage) {
+          if (
+            dataUser.language &&
+            dataUser.language !== currentStoredLanguage
+          ) {
             localStorage.setItem('userLanguage', dataUser.language);
           }
         } catch (error) {

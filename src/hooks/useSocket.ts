@@ -63,7 +63,8 @@ export const useSocket = (): {
     // (withCredentials -> same-origin cookies). We only forward `auth.token`
     // when it is a real JWT (localstorage mode); the 'cookie' marker is not a
     // token and must never be sent as one.
-    const isCookieMode = authStorage.getSessionTypeValue(configLogs) === 'cookie';
+    const isCookieMode =
+      authStorage.getSessionTypeValue(configLogs) === 'cookie';
 
     const wsUrl = getWsBaseUrl();
 

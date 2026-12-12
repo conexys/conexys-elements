@@ -6,7 +6,13 @@
  * @version 0.3.0
  */
 
-import React, { useState, useRef, useMemo, useCallback, useEffect } from 'react';
+import React, {
+  useState,
+  useRef,
+  useMemo,
+  useCallback,
+  useEffect,
+} from 'react';
 import JoditEditor from 'jodit-react';
 import { useTranslation } from 'react-i18next';
 import type { InputWYSIWYGProps } from '../../../types/components/form.types';
@@ -30,7 +36,10 @@ const InputWYSIWYG: React.FC<InputWYSIWYGProps> = React.memo(
 
     // Analisis004 06/A4-04 (T6-3): sanitize when entering the editor and when
     // saving; output sanitization alone is not enough with iframe:false.
-    const safeValue = useMemo(() => sanitizeHtml(block.value || ''), [block.value]);
+    const safeValue = useMemo(
+      () => sanitizeHtml(block.value || ''),
+      [block.value],
+    );
     const [textEditor, setTextEditor] = useState<string>(safeValue);
     const editor = useRef<any>(null);
 

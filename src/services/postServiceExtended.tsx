@@ -77,7 +77,10 @@ const servicePostBasic = async (
     setData(response.data);
   } catch (error) {
     logConsole(configLogs, 'error', '', error);
-    console.error('Request failed:', (error as any)?.message || 'unknown error');
+    console.error(
+      'Request failed:',
+      (error as any)?.message || 'unknown error',
+    );
   }
 };
 
@@ -157,24 +160,23 @@ const servicePost = async (
   } else {
     logConsole(configLogs, 'debug', '[Payload] ', key);
     try {
-      const response: AxiosResponse<any> = await axios.post(
-        postURL1,
-        key,
-        {
-          ...config,
-          withCredentials: true,
-          headers: {
-            ...(config?.headers || {}),
-            'X-CSRF-Token': authStorage.getCsrfToken() || '',
-          },
+      const response: AxiosResponse<any> = await axios.post(postURL1, key, {
+        ...config,
+        withCredentials: true,
+        headers: {
+          ...(config?.headers || {}),
+          'X-CSRF-Token': authStorage.getCsrfToken() || '',
         },
-      );
+      });
       logConsole(configLogs, 'info', '[Request] ', postURL1);
       logConsole(configLogs, 'data', '', response.data);
       setPost(response.data);
     } catch (error) {
       logConsole(configLogs, 'error', '', error);
-      console.error('Request failed:', (error as any)?.message || 'unknown error');
+      console.error(
+        'Request failed:',
+        (error as any)?.message || 'unknown error',
+      );
     }
   }
 };
@@ -293,24 +295,23 @@ const servicePostData = async (
   } else {
     logConsole(configLogs, 'debug', '[Payload] ', key);
     try {
-      const response: AxiosResponse<any> = await axios.post(
-        postURL1,
-        key,
-        {
-          ...config,
-          withCredentials: true,
-          headers: {
-            ...(config?.headers || {}),
-            'X-CSRF-Token': authStorage.getCsrfToken() || '',
-          },
+      const response: AxiosResponse<any> = await axios.post(postURL1, key, {
+        ...config,
+        withCredentials: true,
+        headers: {
+          ...(config?.headers || {}),
+          'X-CSRF-Token': authStorage.getCsrfToken() || '',
         },
-      );
+      });
       logConsole(configLogs, 'info', '[Request] ', postURL1);
       logConsole(configLogs, 'data', '', response.data);
       setPost(response.data);
     } catch (error) {
       logConsole(configLogs, 'error', '', error);
-      console.error('Request failed:', (error as any)?.message || 'unknown error');
+      console.error(
+        'Request failed:',
+        (error as any)?.message || 'unknown error',
+      );
     }
   }
 };

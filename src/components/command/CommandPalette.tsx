@@ -11,7 +11,13 @@
  * @module components/command/CommandPalette
  */
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { useTranslation } from 'react-i18next';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
@@ -93,7 +99,8 @@ function normalizeItems(
 ): CommandPaletteItem[] {
   if (Array.isArray(response)) return response;
   if (response && Array.isArray(response.results)) return response.results;
-  if (response && Array.isArray((response as any).items)) return (response as any).items;
+  if (response && Array.isArray((response as any).items))
+    return (response as any).items;
   return [];
 }
 
@@ -195,7 +202,9 @@ export default function CommandPalette({
       try {
         const response = await fetcherRef.current({ term, page: 1, limit: 20 });
         if (requestId !== requestRef.current) return;
-        setResults(normalizeItems(response).filter((item) => item.type !== 'action'));
+        setResults(
+          normalizeItems(response).filter((item) => item.type !== 'action'),
+        );
         setError(false);
       } catch {
         if (requestId !== requestRef.current) return;
@@ -224,7 +233,9 @@ export default function CommandPalette({
         ),
       }))
       .filter((entry) => entry.score >= 0.4)
-      .sort((a, b) => b.score - a.score || a.item.title.localeCompare(b.item.title))
+      .sort(
+        (a, b) => b.score - a.score || a.item.title.localeCompare(b.item.title),
+      )
       .map((entry) => entry.item);
   }, [actions, term]);
 
@@ -277,7 +288,9 @@ export default function CommandPalette({
       if (event.key === 'ArrowUp') {
         event.preventDefault();
         setActiveIndex((current) =>
-          entries.length === 0 ? 0 : (current - 1 + entries.length) % entries.length,
+          entries.length === 0
+            ? 0
+            : (current - 1 + entries.length) % entries.length,
         );
         return;
       }
@@ -340,7 +353,9 @@ export default function CommandPalette({
               'aria-autocomplete': 'list',
               'aria-controls': 'command-palette-listbox',
               'aria-activedescendant':
-                entries.length > 0 ? `command-palette-option-${activeIndex}` : undefined,
+                entries.length > 0
+                  ? `command-palette-option-${activeIndex}`
+                  : undefined,
             },
             input: {
               startAdornment: (
@@ -358,7 +373,11 @@ export default function CommandPalette({
         />
       </Box>
 
-      {loading && <Box sx={{ px: 1.5, pt: 1 }}><CircularProgress size={18} /></Box>}
+      {loading && (
+        <Box sx={{ px: 1.5, pt: 1 }}>
+          <CircularProgress size={18} />
+        </Box>
+      )}
       {error && (
         <Box sx={{ px: 1.5, pt: 1.5 }}>
           <Alert severity="error">{t('Search.error')}</Alert>
@@ -379,7 +398,12 @@ export default function CommandPalette({
               {entry.kind !== previous && (
                 <Typography
                   variant="overline"
-                  sx={{ display: 'block', px: 2, pt: 1, color: 'text.secondary' }}
+                  sx={{
+                    display: 'block',
+                    px: 2,
+                    pt: 1,
+                    color: 'text.secondary',
+                  }}
                 >
                   {sectionLabel(entry.kind)}
                 </Typography>
@@ -397,7 +421,11 @@ export default function CommandPalette({
                 sx={{ mx: 1, borderRadius: 1 }}
               >
                 <ListItemIcon sx={{ minWidth: 36 }}>
-                  {entry.kind === 'recent' ? <HistoryIcon fontSize="small" /> : <Icon fontSize="small" />}
+                  {entry.kind === 'recent' ? (
+                    <HistoryIcon fontSize="small" />
+                  ) : (
+                    <Icon fontSize="small" />
+                  )}
                 </ListItemIcon>
                 <ListItemText
                   primary={entry.item.title}
@@ -436,7 +464,8 @@ export default function CommandPalette({
         }}
       >
         <Typography variant="caption" color="text.secondary">
-          {t('Search.hint_navigate')} · {t('Search.hint_select')} · {t('Search.hint_close')}
+          {t('Search.hint_navigate')} · {t('Search.hint_select')} ·{' '}
+          {t('Search.hint_close')}
         </Typography>
         <Box sx={{ display: 'flex', gap: 1 }}>
           {!term && recent.length > 0 && (
