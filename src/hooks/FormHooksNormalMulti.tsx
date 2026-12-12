@@ -7,6 +7,7 @@
  */
 
 import { extractApiMessage } from '../utilities/apiErrorMessage';
+import { sanitizeHtml } from '../utilities/sanitizeHtml';
 import { useState } from 'react';
 import SweetAlert2 from 'sweetalert2';
 import withReactContent from 'sweetalert2-react-content';

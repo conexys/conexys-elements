@@ -8,6 +8,7 @@
  */
 
 import { extractApiMessage } from '../utilities/apiErrorMessage';
+import { sanitizeHtml } from '../utilities/sanitizeHtml';
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import type { FormEvent, ChangeEvent } from 'react';
 import axios from 'axios';
