@@ -136,7 +136,7 @@ class ErrorBoundary extends React.Component<
    */
   render(): React.JSX.Element {
     if (this.state.hasError) {
-      var isKnown = isKnownError(this.state.error, this.state.errorInfo);
+      const isKnown = isKnownError(this.state.error, this.state.errorInfo);
       return (
         <>
           <button

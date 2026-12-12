@@ -43,7 +43,7 @@ const loadFingerprint = async (
       error,
     );
     console.error('Error loading FingerprintJS:', error);
-    throw new Error('Failed to load FingerprintJS');
+    throw new Error('Failed to load FingerprintJS', { cause: error });
   }
 };
 

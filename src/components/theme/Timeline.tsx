@@ -32,22 +32,20 @@ import { useConexysConfig } from '../../config/ConexysConfig';
  * @returns {JSX.Element} JSX element representing the formatted date.
  */
 const Dateformat: React.FC<DateformatProps> = ({ date }) => {
-  var formatdate;
-  var actualdate;
   const timeZone = 'Europe/Madrid';
 
   // Use toLocaleString with specific timezone
   const dateObj = new Date(date);
   const nowObj = new Date();
 
-  formatdate = dateObj.toLocaleDateString('es-ES', {
+  const formatdate = dateObj.toLocaleDateString('es-ES', {
     timeZone: timeZone,
     day: '2-digit',
     month: '2-digit',
     year: 'numeric',
   });
 
-  actualdate = nowObj.toLocaleDateString('es-ES', {
+  const actualdate = nowObj.toLocaleDateString('es-ES', {
     timeZone: timeZone,
     day: '2-digit',
     month: '2-digit',
@@ -65,12 +63,11 @@ const Dateformat: React.FC<DateformatProps> = ({ date }) => {
  * @returns {JSX.Element} JSX element representing the formatted hour.
  */
 const Hourformat: React.FC<HourformatProps> = ({ hour }) => {
-  var formathour;
   const timeZone = 'Europe/Madrid';
 
   // Use toLocaleTimeString with specific timezone
   const timeObj = new Date(hour);
-  formathour = timeObj.toLocaleTimeString('es-ES', {
+  const formathour = timeObj.toLocaleTimeString('es-ES', {
     timeZone: timeZone,
     hour: '2-digit',
     minute: '2-digit',

@@ -29,7 +29,7 @@ const TYPE_SESSION_CACHE_KEY = 'cx_type_session';
 // plumbing non-null without ever exposing the secret to JavaScript.
 const COOKIE_AUTH_MARKER = 'cookie';
 
-let SESSION_EXPIRATION = 365; // Default value
+const SESSION_EXPIRATION = 365; // Default value
 
 // --- Module-singleton state -----------------------------------------------
 // The three flags below are the single source of truth for the resolved

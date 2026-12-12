@@ -114,7 +114,7 @@ export default function AppFormFieldsNoUser({
 
   const dataform: FormBlockComponents[] = JSON.parse(post);
   const permissionstatus: number = 100;
-  let additionalfields1: AdditionalFields = additionalfields || {
+  const additionalfields1: AdditionalFields = additionalfields || {
     content: { body: [] },
   };
 

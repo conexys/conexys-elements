@@ -77,7 +77,9 @@ export default function CardUser({
     try {
       const parsed = JSON.parse(loggedUserData);
       isOwnProfile = parsed.username === username;
-    } catch {}
+    } catch {
+      // Malformed stored profile: keep the default (not own profile).
+    }
   }
 
   const coverStyles: CoverStyles = {

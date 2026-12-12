@@ -158,7 +158,7 @@ export default function AppFormFields({
   } else {
     permissionstatus = 100;
   }
-  let additionalfields1: AdditionalFields = additionalfields || {
+  const additionalfields1: AdditionalFields = additionalfields || {
     content: { body: [] },
   }; //It is not a required parameter
 
