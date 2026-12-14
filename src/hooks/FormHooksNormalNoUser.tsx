@@ -119,6 +119,10 @@ const useCustomForm = (
         if (setAuth === true) {
           if (dataform.v2fa === 'true') {
             let authorized: boolean = false;
+            // The 2FA endpoints issue the real session (new sessionid +
+            // csrfToken + cookies). `dataform` comes from authUser and has
+            // sessionid:null, so it must NOT be used to persist auth state.
+            let authResult: AuthData | null = null;
             const twoStepConfig = {
               withCredentials: true,
               headers: {
@@ -143,11 +147,12 @@ const useCustomForm = (
                 showLoaderOnConfirm: true,
                 preConfirm: async (code: string) => {
                   try {
-                    await axios.post(
+                    const response = await axios.post<AuthData>(
                       Url + 'authRecovery',
                       [dataform, visitorId, code],
                       twoStepConfig,
                     );
+                    authResult = response.data;
                     authorized = true;
                   } catch (error) {
                     MySwal.showValidationMessage(
@@ -172,11 +177,12 @@ const useCustomForm = (
               showLoaderOnConfirm: true,
               preConfirm: async (login: string) => {
                 try {
-                  await axios.post(
+                  const response = await axios.post<AuthData>(
                     Url + 'authTwostep',
                     [dataform, visitorId, login],
                     twoStepConfig,
                   );
+                  authResult = response.data;
                   authorized = true;
                 } catch (error) {
                   MySwal.showValidationMessage(
@@ -189,9 +195,9 @@ const useCustomForm = (
               if (result.isDenied) {
                 await askRecoveryCode();
               }
-              if (authorized === true) {
+              if (authorized === true && authResult) {
                 logConsole(configLogs, 'data', '', 'Authorised');
-                setAuthTokens(dataform as AuthTokenData);
+                setAuthTokens(authResult as AuthTokenData);
               } else {
                 logConsole(configLogs, 'error', '[Error] ', 'Unauthorised');
               }
