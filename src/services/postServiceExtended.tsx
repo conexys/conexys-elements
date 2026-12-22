@@ -1,3 +1,4 @@
+import { createSafeSwal } from '../utilities/safeSwal';
 /**
  * @fileoverview
  *
@@ -360,7 +361,7 @@ const serviceLogout = async (
   setAuthTokens: (tokens: string) => void,
   configLogs?: ReturnType<typeof useConexysConfig> | null,
 ): Promise<void> => {
-  const MySwal = withReactContent(SweetAlert2);
+  const MySwal = createSafeSwal(withReactContent(SweetAlert2));
   const visitorIdHash: string = await getOrSetFingerprint(fpHash);
   try {
     const userLanguage: string | null = localStorage.getItem('userLanguage');
