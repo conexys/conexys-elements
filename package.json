@@ -16,7 +16,8 @@
     "type-check:watch": "tsc --noEmit --watch",
     "format:check": "prettier --check \"src/**/*.{ts,tsx,json}\"",
     "format:write": "prettier --write \"src/**/*.{ts,tsx,json}\"",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test": "pnpm build && node --test test/*.test.mjs"
   },
   "keywords": [
     "react",
@@ -62,6 +63,7 @@
     "@types/react-dom": "^19.2.3",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.6",
+    "jsdom": "^31.3.0",
     "prettier": "^3.9.6",
     "rollup": "^4.62.2",
     "rollup-plugin-peer-deps-external": "^2.2.4",

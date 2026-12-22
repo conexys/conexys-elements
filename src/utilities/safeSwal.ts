@@ -2,17 +2,36 @@ import DOMPurify from 'dompurify';
 import { sanitizeHtml } from './sanitizeHtml';
 
 /**
- * Analisis005 A5-FE-03 — SweetAlert2 renderiza `title`/`html` como HTML.
- * Envoltorio que sanea ambas opciones con DOMPurify antes de invocar `fire`.
+ * Analisis005 A5-FE-03 / A5-V-19 — SweetAlert2 renderiza como HTML tanto
+ * `title`/`html` como textos de botón, footer, input, iconos, pasos y
+ * validaciones. Este envoltorio sanea todas esas opciones con DOMPurify.
  */
+const HTML_STRING_FIELDS = [
+  'title',
+  'html',
+  'footer',
+  'confirmButtonText',
+  'cancelButtonText',
+  'denyButtonText',
+  'inputPlaceholder',
+  'inputLabel',
+  'loaderHtml',
+  'closeButtonHtml',
+  'iconHtml',
+] as const;
+
 export function sanitizeSwalOptions<T extends Record<string, any>>(options: T): T {
   if (!options || typeof options !== 'object') return options;
   const next: Record<string, any> = { ...options };
-  if (typeof next.title === 'string' && next.title.length > 0) {
-    next.title = sanitizeHtml(next.title);
+  for (const key of HTML_STRING_FIELDS) {
+    if (typeof next[key] === 'string' && next[key].length > 0) {
+      next[key] = DOMPurify.sanitize(next[key]);
+    }
   }
-  if (typeof next.html === 'string' && next.html.length > 0) {
-    next.html = DOMPurify.sanitize(next.html);
+  if (Array.isArray(next.progressSteps)) {
+    next.progressSteps = next.progressSteps.map((step: unknown) =>
+      typeof step === 'string' ? DOMPurify.sanitize(step) : step,
+    );
   }
   return next as T;
 }
@@ -24,6 +43,13 @@ export function createSafeSwal<T extends any>(swal: T): T {
       if (prop === 'fire') {
         return (options?: any, ...rest: any[]) =>
           target.fire(sanitizeSwalOptions(options), ...rest);
+      }
+      if (prop === 'showValidationMessage') {
+        return (message?: unknown, ...rest: any[]) =>
+          target.showValidationMessage(
+            typeof message === 'string' ? sanitizeHtml(message) : message,
+            ...rest,
+          );
       }
       const value = Reflect.get(target, prop, receiver);
       return typeof value === 'function' ? value.bind(target) : value;
