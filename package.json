@@ -16,7 +16,8 @@
     "type-check:watch": "tsc --noEmit --watch",
     "format:check": "prettier --check \"src/**/*.{ts,tsx,json}\"",
     "format:write": "prettier --write \"src/**/*.{ts,tsx,json}\"",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test": "pnpm build && node --test test/*.test.mjs"
   },
   "keywords": [
     "react",
@@ -42,7 +43,7 @@
     "react-helmet-async": "^3.0.0",
     "react-hook-form": "^7.80.0",
     "react-i18next": "^17.0.8",
-    "react-router-dom": "^7.18.0",
+    "react-router-dom": "^7.18.8",
     "react-select": "^5.10.2",
     "react-transition-group": "^4.4.5",
     "socket.io-client": "^4.8.3",
@@ -62,6 +63,7 @@
     "@types/react-dom": "^19.2.3",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.6",
+    "jsdom": "^31.3.0",
     "prettier": "^3.9.6",
     "rollup": "^4.62.2",
     "rollup-plugin-peer-deps-external": "^2.2.4",

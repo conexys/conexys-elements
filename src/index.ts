@@ -123,6 +123,7 @@ export {
   isRuntimeLoggingEnabled,
 } from './utilities/logConsole';
 export { sanitizeHtml } from './utilities/sanitizeHtml';
+export { createSafeSwal, sanitizeSwalOptions } from './utilities/safeSwal';
 export { extractApiMessage } from './utilities/apiErrorMessage';
 export { sanitizeI18nResources } from './utilities/sanitizeI18nResources';
 export { default as GenerateRandomPassword } from './utilities/GenerateRandomPassword';

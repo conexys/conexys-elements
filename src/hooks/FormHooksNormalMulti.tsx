@@ -1,3 +1,4 @@
+import { createSafeSwal } from '../utilities/safeSwal';
 /**
  * @fileoverview
  * Designed to upload data from a form without a user and without downloading data from the database (Loading, forgotpassword, signup and others).
@@ -41,7 +42,7 @@ const useCustomFormMulti = (
 ): UseCustomFormMultiReturn => {
   const configLogs = useConexysConfig();
   const [t] = useTranslation('global');
-  const MySwal = withReactContent(SweetAlert2);
+  const MySwal = createSafeSwal(withReactContent(SweetAlert2));
   const [formStatus, setFormStatus] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<boolean>(false);

@@ -1,3 +1,4 @@
+import { createSafeSwal } from '../utilities/safeSwal';
 /**
  * @fileoverview
  * Designed to download current data from the database and update the values.
@@ -49,7 +50,7 @@ const useCustomFormPatch = (
 ): UseCustomFormReturn => {
   const configLogs = useConexysConfig();
   const [t] = useTranslation('global');
-  const MySwal = withReactContent(SweetAlert2);
+  const MySwal = createSafeSwal(withReactContent(SweetAlert2));
 
   const [formInputs, setFormInputs] = useState<FormInputs>({});
   const [result, setResult] = useState<FormResult>({});
