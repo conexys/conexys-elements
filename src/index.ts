@@ -185,6 +185,27 @@ export {
   type UsePluginPermissionOptions,
   type UsePluginPermissionReturn,
 } from './plugin-sdk/hooks';
+export {
+  createPluginAuditService,
+  buildAuditQueryParams,
+  buildAuditDiff,
+  auditExportFilename,
+  pluginAuditPermissions,
+  type PluginAuditFilters,
+  type PluginAuditEventListItem,
+  type PluginAuditEventDetail,
+  type PluginAuditEventPage,
+  type PluginAuditExportResult,
+  type PluginAuditDiffRow,
+  type PluginAuditService,
+  type PluginAuditServiceOptions,
+  type PluginAuditPermissions,
+  type PluginAuditPermissionInput,
+} from './plugin-sdk/audit';
+export {
+  PluginAuditView,
+  type PluginAuditViewProps,
+} from './plugin-sdk/components/PluginAuditView';
 export { sanitizeI18nResources } from './utilities/sanitizeI18nResources';
 export { default as GenerateRandomPassword } from './utilities/GenerateRandomPassword';
 export {
