@@ -1,4 +1,21 @@
 {
+  "pluginTable": {
+    "search": "Cerca",
+    "searchButton": "Cerca",
+    "refresh": "Aggiorna",
+    "noPermission": "Non hai il permesso di visualizzare questa tabella",
+    "error": "Impossibile caricare i dati",
+    "empty": "Nessun record trovato",
+    "rowsPerPage": "Righe per pagina"
+  },
+  "pluginUpload": {
+    "selectFile": "Seleziona file",
+    "uploading": "Caricamento...",
+    "tooLarge": "Il file supera la dimensione massima consentita",
+    "invalidType": "Il tipo di file non è consentito",
+    "error": "Impossibile caricare il file",
+    "hash": "Hash"
+  },
   "pluginConflict": {
     "title": "Conflitto di modifica concorrente",
     "warning": "Un altro utente ha modificato questo record prima del salvataggio.",

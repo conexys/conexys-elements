@@ -232,6 +232,25 @@ export {
   PluginRevisionHistory,
   type PluginRevisionHistoryProps,
 } from './plugin-sdk/components/PluginRevisionHistory';
+export {
+  uploadPluginFile,
+  validatePluginUpload,
+  parsePluginUploadResponse,
+  PLUGIN_UPLOAD_DEFAULT_MAX_BYTES,
+  type PluginUploadResult,
+  type PluginUploadFileOptions,
+  type PluginUploadValidationInput,
+  type PluginUploadValidationError,
+} from './plugin-sdk/uploads';
+export {
+  PluginUploadField,
+  type PluginUploadFieldProps,
+} from './plugin-sdk/components/PluginUploadField';
+export {
+  PluginTablePage,
+  type PluginTablePageProps,
+  type PluginTableColumn,
+} from './plugin-sdk/components/PluginTablePage';
 export { sanitizeI18nResources } from './utilities/sanitizeI18nResources';
 export { default as GenerateRandomPassword } from './utilities/GenerateRandomPassword';
 export {

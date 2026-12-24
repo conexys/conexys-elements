@@ -1,4 +1,21 @@
 {
+  "pluginTable": {
+    "search": "Search",
+    "searchButton": "Search",
+    "refresh": "Refresh",
+    "noPermission": "You do not have permission to view this table",
+    "error": "Could not load data",
+    "empty": "No records found",
+    "rowsPerPage": "Rows per page"
+  },
+  "pluginUpload": {
+    "selectFile": "Select file",
+    "uploading": "Uploading...",
+    "tooLarge": "File exceeds the maximum allowed size",
+    "invalidType": "File type is not allowed",
+    "error": "Could not upload the file",
+    "hash": "Hash"
+  },
   "pluginConflict": {
     "title": "Concurrent edit conflict",
     "warning": "Another user modified this record before you saved it.",

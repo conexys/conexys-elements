@@ -1,4 +1,21 @@
 {
+  "pluginTable": {
+    "search": "Bilatu",
+    "searchButton": "Bilatu",
+    "refresh": "Freskatu",
+    "noPermission": "Ez duzu baimenik taula hau ikusteko",
+    "error": "Ezin izan dira datuak kargatu",
+    "empty": "Ez dago erregistrorik",
+    "rowsPerPage": "Orrialdeko errenkadak"
+  },
+  "pluginUpload": {
+    "selectFile": "Hautatu fitxategia",
+    "uploading": "Igotzen...",
+    "tooLarge": "Fitxategiak baimendutako tamaina maximoa gainditzen du",
+    "invalidType": "Fitxategi mota ez dago baimenduta",
+    "error": "Ezin izan da fitxategia igo",
+    "hash": "Hash"
+  },
   "pluginConflict": {
     "title": "Aldibereko edizio-gatazka",
     "warning": "Beste erabiltzaile bate erregistro hau aldatu zuen gorde aurretik.",

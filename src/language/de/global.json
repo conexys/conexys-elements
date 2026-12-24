@@ -1,4 +1,21 @@
 {
+  "pluginTable": {
+    "search": "Suchen",
+    "searchButton": "Suchen",
+    "refresh": "Aktualisieren",
+    "noPermission": "Sie haben keine Berechtigung, diese Tabelle anzuzeigen",
+    "error": "Daten konnten nicht geladen werden",
+    "empty": "Keine Datensätze gefunden",
+    "rowsPerPage": "Zeilen pro Seite"
+  },
+  "pluginUpload": {
+    "selectFile": "Datei auswählen",
+    "uploading": "Wird hochgeladen...",
+    "tooLarge": "Die Datei überschreitet die maximal zulässige Größe",
+    "invalidType": "Der Dateityp ist nicht erlaubt",
+    "error": "Die Datei konnte nicht hochgeladen werden",
+    "hash": "Hash"
+  },
   "pluginConflict": {
     "title": "Konflikt bei gleichzeitiger Bearbeitung",
     "warning": "Ein anderer Benutzer hat diesen Datensatz vor dem Speichern geändert.",

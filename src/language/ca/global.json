@@ -1,4 +1,21 @@
 {
+  "pluginTable": {
+    "search": "Cerca",
+    "searchButton": "Cerca",
+    "refresh": "Actualitza",
+    "noPermission": "No tens permís per veure aquesta taula",
+    "error": "No s'han pogut carregar les dades",
+    "empty": "No hi ha registres",
+    "rowsPerPage": "Files per pàgina"
+  },
+  "pluginUpload": {
+    "selectFile": "Selecciona un fitxer",
+    "uploading": "Pujant...",
+    "tooLarge": "El fitxer supera la mida màxima permesa",
+    "invalidType": "El tipus de fitxer no està permès",
+    "error": "No s'ha pogut pujar el fitxer",
+    "hash": "Hash"
+  },
   "pluginConflict": {
     "title": "Conflicte d'edició concurrent",
     "warning": "Un altre usuari va modificar aquest registre abans de desar.",

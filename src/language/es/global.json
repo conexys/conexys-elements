@@ -1,4 +1,21 @@
 {
+  "pluginTable": {
+    "search": "Buscar",
+    "searchButton": "Buscar",
+    "refresh": "Actualizar",
+    "noPermission": "No tienes permiso para ver esta tabla",
+    "error": "No se pudieron cargar los datos",
+    "empty": "No hay registros",
+    "rowsPerPage": "Filas por página"
+  },
+  "pluginUpload": {
+    "selectFile": "Seleccionar archivo",
+    "uploading": "Subiendo...",
+    "tooLarge": "El archivo supera el tamaño máximo permitido",
+    "invalidType": "El tipo de archivo no está permitido",
+    "error": "No se pudo subir el archivo",
+    "hash": "Hash"
+  },
   "pluginConflict": {
     "title": "Conflicto de edición concurrente",
     "warning": "Otro usuario modificó este registro antes de guardar.",
