@@ -135,6 +135,24 @@ export {
   type PluginConflictToken,
   type PluginConflictPayload,
 } from './utilities/pluginEtag';
+export {
+  createPluginClient,
+  PluginApiError,
+  PluginPermissionError,
+  PluginConflictError,
+  PluginValidationError,
+  type PluginClient,
+  type PluginClientOptions,
+  type PluginListQuery,
+  type PluginListResult,
+  type PluginRecordResult,
+  type PluginWriteResult,
+  type PluginSearchParams,
+  type PluginSearchResult,
+  type PluginCreateResponse,
+  type PluginMutationResponse,
+  type PluginValidationIssue,
+} from './plugin-sdk/client';
 export { sanitizeI18nResources } from './utilities/sanitizeI18nResources';
 export { default as GenerateRandomPassword } from './utilities/GenerateRandomPassword';
 export {
