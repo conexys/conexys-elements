@@ -251,6 +251,12 @@ export {
   type PluginTablePageProps,
   type PluginTableColumn,
 } from './plugin-sdk/components/PluginTablePage';
+export {
+  PLUGIN_SDK_NAMESPACES,
+  PLUGIN_SDK_TRANSLATIONS,
+  mergePluginSdkTranslations,
+  type PluginSdkTranslationResources,
+} from './plugin-sdk/sdk-translations';
 export { sanitizeI18nResources } from './utilities/sanitizeI18nResources';
 export { default as GenerateRandomPassword } from './utilities/GenerateRandomPassword';
 export {

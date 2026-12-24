@@ -17,7 +17,9 @@
     "format:check": "prettier --check \"src/**/*.{ts,tsx,json}\"",
     "format:write": "prettier --write \"src/**/*.{ts,tsx,json}\"",
     "lint": "eslint .",
-    "test": "pnpm build && node --test test/*.test.mjs"
+    "test": "pnpm build && node --test test/*.test.mjs",
+    "i18n:sdk": "node scripts/generate-sdk-translations.mjs",
+    "i18n:sdk:check": "node scripts/generate-sdk-translations.mjs --check"
   },
   "keywords": [
     "react",
