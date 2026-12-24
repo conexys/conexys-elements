@@ -206,6 +206,32 @@ export {
   PluginAuditView,
   type PluginAuditViewProps,
 } from './plugin-sdk/components/PluginAuditView';
+export {
+  createPluginRevisionService,
+  pluginRevisionPermissions,
+  buildRevisionDiff,
+  type PluginRevision,
+  type PluginRevisionPage,
+  type PluginRevisionRestoreResult,
+  type PluginRevisionDiffRow,
+  type PluginRevisionPermissions,
+  type PluginRevisionService,
+  type PluginRevisionServiceOptions,
+} from './plugin-sdk/revisions';
+export {
+  buildPluginConflictDiff,
+  pluginConflictChangedRows,
+  type PluginConflictDiffRow,
+} from './plugin-sdk/conflict';
+export {
+  ConflictDialog,
+  type ConflictDialogProps,
+  type ConflictDialogRetryPayload,
+} from './plugin-sdk/components/ConflictDialog';
+export {
+  PluginRevisionHistory,
+  type PluginRevisionHistoryProps,
+} from './plugin-sdk/components/PluginRevisionHistory';
 export { sanitizeI18nResources } from './utilities/sanitizeI18nResources';
 export { default as GenerateRandomPassword } from './utilities/GenerateRandomPassword';
 export {
