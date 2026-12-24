@@ -153,6 +153,38 @@ export {
   type PluginMutationResponse,
   type PluginValidationIssue,
 } from './plugin-sdk/client';
+export {
+  pluginPermissionAllows,
+  pluginPermissionScope,
+  createPluginTableController,
+  createPluginCrudController,
+  type PluginPermissionScope,
+  type PluginPermissionAction,
+  type PluginPermissionSummary,
+  type PluginTableOptions,
+  type PluginTableState,
+  type PluginTableActions,
+  type PluginTableController,
+  type PluginCrudOptions,
+  type PluginCrudState,
+  type PluginCrudActions,
+  type PluginCrudController,
+} from './plugin-sdk/controllers';
+export {
+  fetchPluginPermissions,
+  type PluginPermissionsRequest,
+} from './plugin-sdk/permissions';
+export {
+  usePluginCRUD,
+  usePluginTable,
+  usePluginPermission,
+  type UsePluginCRUDOptions,
+  type UsePluginCRUDReturn,
+  type UsePluginTableOptions,
+  type UsePluginTableReturn,
+  type UsePluginPermissionOptions,
+  type UsePluginPermissionReturn,
+} from './plugin-sdk/hooks';
 export { sanitizeI18nResources } from './utilities/sanitizeI18nResources';
 export { default as GenerateRandomPassword } from './utilities/GenerateRandomPassword';
 export {
