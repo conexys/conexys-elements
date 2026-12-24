@@ -125,6 +125,16 @@ export {
 export { sanitizeHtml } from './utilities/sanitizeHtml';
 export { createSafeSwal, sanitizeSwalOptions } from './utilities/safeSwal';
 export { extractApiMessage } from './utilities/apiErrorMessage';
+export {
+  extractPluginConcurrencyToken,
+  buildPluginConcurrencyFields,
+  extractPluginConflict,
+  isPluginValidationError,
+  extractPluginErrorMessage,
+  type PluginConcurrencyToken,
+  type PluginConflictToken,
+  type PluginConflictPayload,
+} from './utilities/pluginEtag';
 export { sanitizeI18nResources } from './utilities/sanitizeI18nResources';
 export { default as GenerateRandomPassword } from './utilities/GenerateRandomPassword';
 export {
