@@ -125,6 +125,138 @@ export {
 export { sanitizeHtml } from './utilities/sanitizeHtml';
 export { createSafeSwal, sanitizeSwalOptions } from './utilities/safeSwal';
 export { extractApiMessage } from './utilities/apiErrorMessage';
+export {
+  extractPluginConcurrencyToken,
+  buildPluginConcurrencyFields,
+  extractPluginConflict,
+  isPluginValidationError,
+  extractPluginErrorMessage,
+  type PluginConcurrencyToken,
+  type PluginConflictToken,
+  type PluginConflictPayload,
+} from './utilities/pluginEtag';
+export {
+  createPluginClient,
+  PluginApiError,
+  PluginPermissionError,
+  PluginConflictError,
+  PluginValidationError,
+  type PluginClient,
+  type PluginClientOptions,
+  type PluginListQuery,
+  type PluginListResult,
+  type PluginRecordResult,
+  type PluginWriteResult,
+  type PluginSearchParams,
+  type PluginSearchResult,
+  type PluginCreateResponse,
+  type PluginMutationResponse,
+  type PluginValidationIssue,
+} from './plugin-sdk/client';
+export {
+  pluginPermissionAllows,
+  pluginPermissionScope,
+  createPluginTableController,
+  createPluginCrudController,
+  type PluginPermissionScope,
+  type PluginPermissionAction,
+  type PluginPermissionSummary,
+  type PluginTableOptions,
+  type PluginTableState,
+  type PluginTableActions,
+  type PluginTableController,
+  type PluginCrudOptions,
+  type PluginCrudState,
+  type PluginCrudActions,
+  type PluginCrudController,
+} from './plugin-sdk/controllers';
+export {
+  fetchPluginPermissions,
+  type PluginPermissionsRequest,
+} from './plugin-sdk/permissions';
+export {
+  usePluginCRUD,
+  usePluginTable,
+  usePluginPermission,
+  type UsePluginCRUDOptions,
+  type UsePluginCRUDReturn,
+  type UsePluginTableOptions,
+  type UsePluginTableReturn,
+  type UsePluginPermissionOptions,
+  type UsePluginPermissionReturn,
+} from './plugin-sdk/hooks';
+export {
+  createPluginAuditService,
+  buildAuditQueryParams,
+  buildAuditDiff,
+  auditExportFilename,
+  pluginAuditPermissions,
+  type PluginAuditFilters,
+  type PluginAuditEventListItem,
+  type PluginAuditEventDetail,
+  type PluginAuditEventPage,
+  type PluginAuditExportResult,
+  type PluginAuditDiffRow,
+  type PluginAuditService,
+  type PluginAuditServiceOptions,
+  type PluginAuditPermissions,
+  type PluginAuditPermissionInput,
+} from './plugin-sdk/audit';
+export {
+  PluginAuditView,
+  type PluginAuditViewProps,
+} from './plugin-sdk/components/PluginAuditView';
+export {
+  createPluginRevisionService,
+  pluginRevisionPermissions,
+  buildRevisionDiff,
+  type PluginRevision,
+  type PluginRevisionPage,
+  type PluginRevisionRestoreResult,
+  type PluginRevisionDiffRow,
+  type PluginRevisionPermissions,
+  type PluginRevisionService,
+  type PluginRevisionServiceOptions,
+} from './plugin-sdk/revisions';
+export {
+  buildPluginConflictDiff,
+  pluginConflictChangedRows,
+  type PluginConflictDiffRow,
+} from './plugin-sdk/conflict';
+export {
+  ConflictDialog,
+  type ConflictDialogProps,
+  type ConflictDialogRetryPayload,
+} from './plugin-sdk/components/ConflictDialog';
+export {
+  PluginRevisionHistory,
+  type PluginRevisionHistoryProps,
+} from './plugin-sdk/components/PluginRevisionHistory';
+export {
+  uploadPluginFile,
+  validatePluginUpload,
+  parsePluginUploadResponse,
+  PLUGIN_UPLOAD_DEFAULT_MAX_BYTES,
+  type PluginUploadResult,
+  type PluginUploadFileOptions,
+  type PluginUploadValidationInput,
+  type PluginUploadValidationError,
+} from './plugin-sdk/uploads';
+export {
+  PluginUploadField,
+  type PluginUploadFieldProps,
+} from './plugin-sdk/components/PluginUploadField';
+export {
+  PluginTablePage,
+  type PluginTablePageProps,
+  type PluginTableColumn,
+} from './plugin-sdk/components/PluginTablePage';
+export {
+  PLUGIN_SDK_NAMESPACES,
+  PLUGIN_SDK_TRANSLATIONS,
+  mergePluginSdkTranslations,
+  type PluginSdkTranslationResources,
+} from './plugin-sdk/sdk-translations';
 export { sanitizeI18nResources } from './utilities/sanitizeI18nResources';
 export { default as GenerateRandomPassword } from './utilities/GenerateRandomPassword';
 export {
