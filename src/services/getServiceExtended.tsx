@@ -209,4 +209,49 @@ const getServiceData = async (
   }
 };
 
-export { getServiceBasic, getservice2, getServiceData };
+
+/**
+ * GET paginado con el contrato común de listados (limit/offset/order/filters
+ * + { records, count }). Evita repetir auth/fingerprint en cada vista.
+ */
+const getServerPage = async <T = any>(
+  fpHash: string = '',
+  sessionID: string,
+  postURL: string,
+  cxauthxc: string,
+  configLogs: ReturnType<typeof useConexysConfig> | null | undefined,
+  query: Record<string, any> = {},
+): Promise<{ records: T[]; count: number }> => {
+  const visitorIdHash: string = await getOrSetFingerprint(fpHash);
+  const { filters, ...rest } = query;
+  const requestData: any = {
+    ...rest,
+    sessionID,
+    cxauthxc,
+    postServerURL: postURL,
+    authorization: true,
+    fingerprint: visitorIdHash,
+  };
+  if (filters !== undefined && filters !== null) {
+    requestData.filters =
+      typeof filters === 'string' ? filters : JSON.stringify(filters);
+  }
+  const result: any = await getservice(requestData, configLogs as any);
+  const data =
+    result &&
+    typeof result === 'object' &&
+    'data' in result &&
+    !Array.isArray(result)
+      ? result.data
+      : result;
+  if (Array.isArray(data)) {
+    return { records: data as T[], count: data.length };
+  }
+  const records = Array.isArray(data?.records) ? data.records : [];
+  const count = Number.isFinite(Number(data?.count))
+    ? Number(data.count)
+    : records.length;
+  return { records: records as T[], count };
+};
+
+export { getServiceBasic, getservice2, getServiceData, getServerPage };

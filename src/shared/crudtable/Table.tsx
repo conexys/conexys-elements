@@ -60,6 +60,7 @@ export const Table: React.FC<TableProps> = ({
   enableColumnDragging,
   enableFilters,
   initialColumnVisibility,
+  server,
 }) => {
   const configLogs = useConexysConfig();
 
@@ -141,6 +142,7 @@ export const Table: React.FC<TableProps> = ({
 
   const saveStateToLocalStorage = useCallback(
     (key: string, value: any): void => {
+      if (server) return;
       if (isFirstRender) return;
       try {
         localStorage.setItem(key, JSON.stringify(value));
@@ -162,8 +164,9 @@ export const Table: React.FC<TableProps> = ({
   }, [loadStateFromLocalStorage]);
 
   useEffect(() => {
-    saveStateToLocalStorage('mrt_columnFilters_table_' + name, columnFilters);
-  }, [columnFilters, saveStateToLocalStorage]);
+    if (!server)
+      saveStateToLocalStorage('mrt_columnFilters_table_' + name, columnFilters);
+  }, [columnFilters, saveStateToLocalStorage, server]);
 
   useEffect(() => {
     saveStateToLocalStorage(
@@ -185,11 +188,12 @@ export const Table: React.FC<TableProps> = ({
   }, [columnPinning, saveStateToLocalStorage]);
 
   useEffect(() => {
-    saveStateToLocalStorage(
-      'mrt_globalFilter_table_' + name,
-      globalFilter ?? '',
-    );
-  }, [globalFilter, saveStateToLocalStorage]);
+    if (!server)
+      saveStateToLocalStorage(
+        'mrt_globalFilter_table_' + name,
+        globalFilter ?? '',
+      );
+  }, [globalFilter, saveStateToLocalStorage, server]);
 
   useEffect(() => {
     saveStateToLocalStorage(
@@ -206,12 +210,13 @@ export const Table: React.FC<TableProps> = ({
   }, [showColumnFilters, saveStateToLocalStorage]);
 
   useEffect(() => {
-    saveStateToLocalStorage('mrt_sorting_table_' + name, sorting);
-  }, [sorting, saveStateToLocalStorage]);
+    if (!server) saveStateToLocalStorage('mrt_sorting_table_' + name, sorting);
+  }, [sorting, saveStateToLocalStorage, server]);
 
   useEffect(() => {
-    saveStateToLocalStorage('mrt_pagination_table_' + name, pagination);
-  }, [pagination, saveStateToLocalStorage]);
+    if (!server)
+      saveStateToLocalStorage('mrt_pagination_table_' + name, pagination);
+  }, [pagination, saveStateToLocalStorage, server]);
 
   const theme = useTheme();
 
@@ -277,16 +282,22 @@ export const Table: React.FC<TableProps> = ({
   const table = useMaterialReactTable({
     columns,
     data,
-    onColumnFiltersChange: setColumnFilters,
+    onColumnFiltersChange: server
+      ? server.onColumnFiltersChange
+      : setColumnFilters,
     onColumnVisibilityChange: setColumnVisibility,
     onDensityChange: setDensity,
     onColumnOrderChange: setColumnOrder,
     onColumnPinningChange: setColumnPinning,
-    onGlobalFilterChange: setGlobalFilter,
+    onGlobalFilterChange: server ? server.onGlobalFilterChange : setGlobalFilter,
     onShowColumnFiltersChange: setShowColumnFilters,
     onShowGlobalFilterChange: setShowGlobalFilter,
-    onSortingChange: setSorting,
-    onPaginationChange: setPagination,
+    onSortingChange: server ? server.onSortingChange : setSorting,
+    onPaginationChange: server ? server.onPaginationChange : setPagination,
+    manualPagination: Boolean(server),
+    manualSorting: Boolean(server),
+    manualFiltering: Boolean(server),
+    ...(server ? { rowCount: server.rowCount } : {}),
     localization: textMRT,
     enableRowSelection: enableRowSelection || false,
     enableColumnOrdering: enableColumnOrdering || false,
@@ -305,17 +316,19 @@ export const Table: React.FC<TableProps> = ({
     muiPaginationProps: muiPaginationProps || null,
     state: {
       showAlertBanner: isError,
-      columnFilters,
+      columnFilters: server ? server.columnFilters : columnFilters,
       columnVisibility,
       density,
       columnOrder,
       columnPinning,
-      globalFilter,
+      globalFilter: server ? server.globalFilter : globalFilter,
       showColumnFilters,
       showGlobalFilter,
-      sorting,
-      pagination,
+      sorting: server ? server.sorting : sorting,
+      pagination: server ? server.pagination : pagination,
+      isLoading: server ? server.isLoading : false,
     },
+    ...(server ? { showSkeletons: false, showLoadingOverlay: true } : {}),
     paginationDisplayMode: paginationDisplayMode || 'default',
     displayColumnDefOptions:
       displayColumnDefOptions || defaultDisplayColumnDefOptions,

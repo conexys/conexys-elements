@@ -107,6 +107,7 @@ export {
   getServiceBasic,
   getservice2,
   getServiceData,
+  getServerPage,
 } from './services/getServiceExtended';
 
 // Export postFormService
@@ -345,6 +346,14 @@ export { default as MRT_Localization } from './hooks/MRT_Localization';
 
 // ── Permission System (Fase 2) ────────────────────────────────
 export { usePermission } from './hooks/usePermission';
+export { useServerTable } from './hooks/useServerTable';
+export type {
+  ServerPageParams,
+  ServerPageResult,
+  ServerTableBinding,
+  UseServerTableOptions,
+  UseServerTableReturn,
+} from './hooks/useServerTable';
 export { PermissionGate } from './components/PermissionGate';
 export {
   PermissionProvider,

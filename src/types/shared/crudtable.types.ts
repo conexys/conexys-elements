@@ -3,7 +3,13 @@
  */
 
 import type { ButtonProps, StackProps } from '@mui/material';
-import type { MRT_ColumnDef, MRT_VisibilityState } from 'material-react-table';
+import type {
+  MRT_ColumnDef,
+  MRT_ColumnFiltersState,
+  MRT_PaginationState,
+  MRT_SortingState,
+  MRT_VisibilityState,
+} from 'material-react-table';
 
 export interface ActionButtonsProps {
   onCancel: () => void;
@@ -33,6 +39,19 @@ export interface ActionButtonsProps {
   noHr?: boolean;
   /** Form ID to associate the submit button with (useful when buttons are outside the <form>) */
   formId?: string;
+}
+
+export interface TableServerProps {
+  pagination: MRT_PaginationState;
+  sorting: MRT_SortingState;
+  columnFilters: MRT_ColumnFiltersState;
+  globalFilter: string;
+  rowCount: number;
+  isLoading: boolean;
+  onPaginationChange: (updater: any) => void;
+  onSortingChange: (updater: any) => void;
+  onColumnFiltersChange: (updater: any) => void;
+  onGlobalFilterChange: (updater: any) => void;
 }
 
 export interface TableProps {
@@ -68,6 +87,8 @@ export interface TableProps {
   enableColumnDragging?: boolean;
   enableFilters?: boolean;
   initialColumnVisibility?: MRT_VisibilityState;
+  /** Modo servidor: paginación, orden, filtros y búsqueda se resuelven en la API. */
+  server?: TableServerProps;
 }
 
 export interface UseTableDataReturn {
